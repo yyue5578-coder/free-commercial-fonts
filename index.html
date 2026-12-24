@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>100 种免费可商用字体库 · 视觉标本、高审美配色与 AI 选字画廊</title>
+  <title>100 种免费可商用字体库 · 视觉标本与 AI 选字画廊</title>
   <link rel="stylesheet" href="app/app.css">
 </head>
 <body>
@@ -27,7 +27,6 @@
       <nav class="nav-links" aria-label="快捷入口">
         <button type="button" class="nav-link is-active" id="navAllBtn">全部字体</button>
         <button type="button" class="nav-link" id="navPickBtn">口播精选 <span class="fav-num num" id="navPickCount">36</span></button>
-        <button type="button" class="nav-link" id="navPalettesBtn">字体配色 <span class="fav-num num" id="navPaletteCount">16</span></button>
         <button type="button" class="nav-link" id="navFavBtn">我的收藏 <span class="fav-num num" id="navFavCount">0</span></button>
         <button type="button" class="nav-link" id="navGuideBtn">接入 AI 指南</button>
       </nav>
@@ -43,9 +42,9 @@
     <!-- 1. Editorial Hero 舞台 -->
     <section class="hero">
       <div class="hero-copy">
-        <span class="hero-pill">100 款已核验免费商用字体 · 16 套高审美配色方案 · 离线开箱即用</span>
-        <h1 class="hero-title">为自媒体与 AI 精选的<br>100 种免费商用字体与配色</h1>
-        <p class="hero-desc">收录 68 款开源与 32 款官方免费商用字体，搭配 16 套杂志、口播、科技与电影级字体配色配方。支持实时试写标题、点击复制色值，点亮收藏即可一键喂给 AI，彻底告别版权雷区与廉价土味配色。</p>
+        <span class="hero-pill">100 款已核验免费商用 · 中文 70 · 英数 30 · 离线开箱即用</span>
+        <h1 class="hero-title">为自媒体与 AI 精选的<br>100 种免费可商用字体</h1>
+        <p class="hero-desc">收录 68 款 SIL OFL 开源字体与 32 款官方免费商用字体，附高清字形标本、搭配指南与官方下载直链。点亮收藏即可一键喂给 AI，剪视频、做封面自动避开版权雷区。</p>
       </div>
 
       <!-- 悬浮搜索胶囊 + 高频场景快选 -->
@@ -69,72 +68,35 @@
     </section>
 
     <!-- 2. 主画廊舞台 -->
-    <section id="library" class="library-section" aria-label="字体标本与配色画廊">
+    <section id="library" class="library-section" aria-label="字体标本画廊">
       <div class="stage-card">
-        <!-- 双画廊主切换栏（桌面 + 手机首屏一触切换） -->
-        <div class="stage-mode-bar">
-          <div class="mode-switch" id="modeSwitch" role="tablist" aria-label="切换画廊视图">
-            <button type="button" class="mode-btn is-active" data-mode="fonts" role="tab" aria-selected="true">
-              <span>免费商用字体</span>
-              <span class="mode-count num" id="modeFontCount">100</span>
-            </button>
-            <button type="button" class="mode-btn" data-mode="palettes" role="tab" aria-selected="false">
-              <span>高审美字体配色</span>
-              <span class="mode-count mode-count-accent num" id="modePaletteCount">16</span>
-            </button>
-          </div>
-          <p class="mode-hint" id="modeHint">中文 70 + 英数 30 · 全部支持商用无版权风险</p>
-        </div>
-
-        <!-- ========== 视图 A：100 款字体标本画廊 ========== -->
-        <div id="fontView">
-          <!-- 顶部语种与收藏控制栏 -->
-          <div class="stage-toolbar">
-            <div id="langTabs" class="scene-tabs" role="tablist">
-              <button type="button" class="scene-tab is-active" data-lang="all">全部 <span class="tab-n num" id="cntAll">100</span></button>
-              <button type="button" class="scene-tab" data-lang="zh">中文字体 <span class="tab-n num" id="cntZh">70</span></button>
-              <button type="button" class="scene-tab" data-lang="en">英文 / 数字 <span class="tab-n num" id="cntEn">30</span></button>
-            </div>
-
-            <div class="stage-controls">
-              <button id="pickToggleBtn" class="pill-subtle" type="button">★ 口播精选</button>
-              <button id="favToggleBtn" class="pill-subtle" type="button">♥ 已藏字体 (<span id="favBtnCount" class="num">0</span>)</button>
-              <select id="licSelect" class="pill-select" aria-label="按授权筛选">
-                <option value="all">全部免费商用授权</option>
-                <option value="ofl">开源自由 OFL (68)</option>
-                <option value="free_commercial">官方免费商用 (32)</option>
-              </select>
-            </div>
+        <!-- 顶部语种与收藏控制栏 -->
+        <div class="stage-toolbar">
+          <div id="langTabs" class="scene-tabs" role="tablist">
+            <button type="button" class="scene-tab is-active" data-lang="all">全部 <span class="tab-n num" id="cntAll">100</span></button>
+            <button type="button" class="scene-tab" data-lang="zh">中文字体 <span class="tab-n num" id="cntZh">70</span></button>
+            <button type="button" class="scene-tab" data-lang="en">英文 / 数字 <span class="tab-n num" id="cntEn">30</span></button>
           </div>
 
-          <!-- 细分风格分类条 -->
-          <div id="catBar" class="cat-bar" aria-label="按字体风格筛选"></div>
-        </div>
-
-        <!-- ========== 视图 B：16 套高审美字体配色画廊 ========== -->
-        <div id="paletteView" hidden>
-          <div class="stage-toolbar">
-            <div id="palCatTabs" class="cat-bar pal-cat-bar" aria-label="按配色场景筛选"></div>
-
-            <div class="stage-controls">
-              <button id="palPickToggleBtn" class="pill-subtle" type="button">★ 精选配色</button>
-              <button id="palFavToggleBtn" class="pill-subtle" type="button">♥ 已藏配色 (<span id="palFavBtnCount" class="num">0</span>)</button>
-            </div>
-          </div>
-
-          <!-- 高级配色 3 条底线轻提示 -->
-          <div class="pal-rule-strip">
-            <span class="pal-rule-tag">高审美配色底层规律</span>
-            <span>① 弃用刺眼荧光黄与纯黑粗描边，实拍底改用同色系 1.5px 极细深色描边</span>
-            <span>② 纯色/杂志/科技底一律 0 描边，靠 60/30/10 面积比例与明度差出高级感</span>
+          <div class="stage-controls">
+            <button id="pickToggleBtn" class="pill-subtle" type="button">★ 口播精选</button>
+            <button id="favToggleBtn" class="pill-subtle" type="button">♥ 我的收藏 (<span id="favBtnCount" class="num">0</span>)</button>
+            <select id="licSelect" class="pill-select" aria-label="按授权筛选">
+              <option value="all">全部免费商用授权</option>
+              <option value="ofl">开源自由 OFL (68)</option>
+              <option value="free_commercial">官方免费商用 (32)</option>
+            </select>
           </div>
         </div>
 
-        <!-- 收藏工作条（收藏了字体或配色时自动柔和浮现） -->
+        <!-- 细分风格分类条 -->
+        <div id="catBar" class="cat-bar" aria-label="按字体风格筛选"></div>
+
+        <!-- 收藏工作条（有收藏时自动柔和浮现） -->
         <div id="favBanner" class="fav-banner" hidden>
           <div class="fav-banner-left">
             <span class="fav-dot"></span>
-            <span id="favBannerSummary">已收藏 <b>0</b> 项偏好</span>
+            <span>已收藏 <b id="favBannerNum" class="num">0</b> 款偏好字体</span>
             <span class="fav-preview" id="favPreviewNames"></span>
           </div>
           <div class="fav-banner-actions">
@@ -147,20 +109,17 @@
         <!-- 结果状态条 -->
         <div class="stage-meta">
           <span id="resultCount" class="result-text">显示 100 / 100 款免费可商用字体</span>
-          <span id="stageKbdTip" class="kbd-tip">点击卡片看高清标本、搭配方案与官方下载 · 点亮右上角 ♥ 加入 AI 优先列表</span>
+          <span class="kbd-tip">点击卡片看高清标本、搭配方案与官方下载 · 点亮右上角 ♥ 加入 AI 优先列表</span>
         </div>
 
         <!-- 字体标本画廊网格 -->
         <div id="fontGrid" class="font-grid" aria-live="polite"></div>
 
-        <!-- 配色方案画廊网格 -->
-        <div id="paletteGrid" class="palette-grid" aria-live="polite" hidden></div>
-
         <!-- 空状态 -->
         <div id="emptyState" class="empty-state" hidden>
-          <p class="empty-title" id="emptyTitle">没有找到符合条件的字体</p>
-          <p class="empty-desc" id="emptyDesc">试试换个场景词（如「封面」「宋体」「圆体」「数字」），或点击下方重置筛选。</p>
-          <button id="resetAllBtn" class="pill-outline" type="button">重置筛选</button>
+          <p class="empty-title">没有找到符合条件的字体</p>
+          <p class="empty-desc">试试换个场景词（如「封面」「宋体」「圆体」「数字」），或点击下方重置筛选。</p>
+          <button id="resetAllBtn" class="pill-outline" type="button">显示全部 100 款字体</button>
         </div>
       </div>
     </section>
@@ -168,8 +127,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>100 种免费可商用字体库 · 含 16 套高审美字体配色方案 · 离线开源画廊（双击 index.html 即开）</p>
-      <p class="footer-sub">本库仅提供字形标本、配色配方与官方下载直链；涉及商标注册或嵌入式商业分发请以各字体「授权原文」为准。</p>
+      <p>100 种免费可商用字体库 · 中文 70 + 英文/数字 30 · 离线开源画廊（双击 index.html 即开）</p>
+      <p class="footer-sub">本库仅提供字形标本、搭配规范与官方下载直链；涉及商标注册或嵌入式商业分发请以各字体「授权原文」为准。</p>
     </div>
   </footer>
 
@@ -184,49 +143,38 @@
     </div>
   </dialog>
 
-  <!-- 配色方案详情与实时试色弹窗 -->
-  <dialog id="paletteDialog" class="detail-dialog palette-dialog">
-    <button class="d-close" type="button" aria-label="关闭" data-close-pal>×</button>
-    <div id="paletteBody" class="d-body"></div>
-    <div class="d-nav">
-      <button type="button" class="pill-outline btn-sm" id="prevPalBtn">← 上一套</button>
-      <span id="palDetailIndex" class="d-idx num"></span>
-      <button type="button" class="pill-outline btn-sm" id="nextPalBtn">下一套 →</button>
-    </div>
-  </dialog>
-
   <!-- AI 接入指南弹窗 -->
   <dialog id="guideDialog" class="detail-dialog guide-dialog">
     <button class="d-close" type="button" aria-label="关闭" data-close-guide>×</button>
     <div class="d-body">
       <span class="hero-pill">3 步接入你的 AI 工作流</span>
-      <h2 class="guide-title">让 AI 剪视频、做封面自动用对字体与配色</h2>
+      <h2 class="guide-title">让 AI 剪视频、做封面自动用免费商用字体</h2>
       <div class="guide-steps">
         <div class="guide-step">
           <span class="step-num num">01</span>
           <div>
-            <h3>先挑出你喜欢的字体 + 配色方案</h3>
-            <p>在 <b>100 款字体</b> 与 <b>16 套高审美字体配色</b> 两个画廊里逛一圈，点亮右上角 <b>♥ 收藏</b>（比如收藏 2 款标题黑 + 1 款宋体 + 2 套常用口播/杂志配色）。点开配色卡片还能直接输入你自己的标题实时看效果。</p>
+            <h3>先挑出你喜欢的风格字体</h3>
+            <p>在画廊里浏览 100 款字体的真实效果，把符合你账号气质的字体点亮右上角 <b>♥ 收藏</b>（比如挑 2 款标题黑 + 1 款字幕黑 + 1 款宋体 + 1 款大数字）。</p>
           </div>
         </div>
         <div class="guide-step">
           <span class="step-num num">02</span>
           <div>
-            <h3>一键复制「字体 + 配色」给 AI 或导出 JSON</h3>
-            <p>点击顶部暖墨黑按钮 <b>「复制偏好给 AI」</b>，会自动合并打包你收藏的字体与配色色值（含渐变、描边宽度与剪映/ChatCut 参数）；也可以点击 <b>「导出偏好 JSON」</b> 保存到本文件夹。</p>
+            <h3>一键复制给 AI 或导出偏好文件</h3>
+            <p>点击顶部暖墨黑按钮 <b>「复制偏好给 AI」</b>，把提示词直接发给你的 AI；也可以点击 <b>「导出偏好 JSON」</b>，将 <code>my-favorite-fonts.json</code> 放进本文件夹。</p>
           </div>
         </div>
         <div class="guide-step">
           <span class="step-num num">03</span>
           <div>
             <h3>把文件夹里的 INDEX.md 接入 AI</h3>
-            <p>本文件夹自带精简速查表 <code>INDEX.md</code> 与结构化数据 <code>data/fonts.json</code>、<code>data/palettes.json</code>。让 AI 读取 <code>INDEX.md</code>，以后剪口播、做花字、出封面就会自动按你的高审美字体和配色出片。</p>
+            <p>本文件夹自带精简速查表 <code>INDEX.md</code> 与结构化数据 <code>data/fonts.json</code>。让 AI 读取 <code>INDEX.md</code>，以后剪口播、做花字、出封面时就会自动在 100 款无版权风险字体中按你的偏好挑字。</p>
           </div>
         </div>
       </div>
       <div class="guide-actions">
         <button type="button" class="pill-primary" id="guideCopyPromptBtn">复制通用 AI 接入指令</button>
-        <button type="button" class="pill-outline" data-close-guide>回到画廊</button>
+        <button type="button" class="pill-outline" data-close-guide>回到字体画廊</button>
       </div>
     </div>
   </dialog>
@@ -235,7 +183,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data/data.js"></script>
-  <script src="data/palettes.js"></script>
   <script src="app/app.js"></script>
 </body>
 </html>
