@@ -125,11 +125,14 @@
     return lines.join("\n");
   }
 
+  var SITE_URL = "https://yyue5578-coder.github.io/free-commercial-fonts/";
+  var INDEX_URL = "https://yyue5578-coder.github.io/free-commercial-fonts/INDEX.md";
+
   function buildAiPreferencePrompt() {
     var sorted = sortIds(favIds);
     if (!sorted.length) {
       return [
-        "以后帮我剪视频、加字幕、做封面或排版时，请严格从《100 种免费可商用字体库》（见文件夹内 INDEX.md / data/fonts.json）中挑选字体，确保 100% 免费可商用、零字体版权风险。",
+        "以后帮我剪视频、加字幕、做封面或排版时，请严格从《100 种免费可商用字体库》（在线总表：" + INDEX_URL + " ｜ 可视化画廊：" + SITE_URL + "）中挑选字体，确保 100% 免费可商用、零字体版权风险。",
         "默认优先推荐：标题黑（F01 得意黑 / F02 优设标题黑 / F03 抖音美好体 / F31 字制区喜脉体）、字幕现代黑（F06 思源黑体 / F09 小米字体 / F39 OPPO Sans）、杂志宋体（F10 思源宋体 / F60 霞鹜新致宋）、大数字（F27 Barlow Condensed / F29 JetBrains Mono）。"
       ].join("\n");
     }
@@ -140,7 +143,7 @@
     return [
       "以下是我从《100 种免费可商用字体库》中收藏的 " + sorted.length + " 款偏好字体。以后你帮我剪视频、做字幕、做封面或设计图文时，请优先按场景使用这些免费商用字体（全部无版权风险）：",
       rows.join("\n"),
-      "其他补充需求请同样只从本字体库 INDEX.md 的 100 款免费商用字体中选取。"
+      "其他补充需求请同样只从本字体库的 100 款免费商用字体中选取（在线总表：" + INDEX_URL + "）。"
     ].join("\n");
   }
 
@@ -174,7 +177,7 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    showToast("已导出 my-favorite-fonts.json（放进字体库文件夹即可让 AI 读取）");
+    showToast("已导出 my-favorite-fonts.json（可直接发给 AI 读取）");
   }
 
   function matches(f) {
